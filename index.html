@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webentwicklung Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Webentwicklung Quiz</h1>
+            <p>Teste dein Wissen über HTML, CSS, JavaScript und mehr!</p>
+        </header>
+
+        <div id="quiz-container">
+            <!-- Start Screen -->
+            <div id="start-screen" class="screen active">
+                <h2>Willkommen zum Quiz!</h2>
+                <p>Dieses Quiz enthält <span id="total-questions">10</span> Fragen zur Webentwicklung.</p>
+                <div class="difficulty-selection">
+                    <h3>Schwierigkeit wählen:</h3>
+                    <label>
+                        <input type="radio" name="difficulty" value="easy" checked>
+                        <span class="difficulty-label easy">Einfach</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="difficulty" value="medium">
+                        <span class="difficulty-label medium">Mittel</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="difficulty" value="hard">
+                        <span class="difficulty-label hard">Schwer</span>
+                    </label>
+                </div>
+                <button id="start-btn" class="btn btn-primary">Quiz starten</button>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quiz-screen" class="screen">
+                <div class="quiz-header">
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div id="progress" class="progress-fill"></div>
+                        </div>
+                        <span id="question-counter">1 / 10</span>
+                    </div>
+                    <div id="timer" class="timer">30s</div>
+                </div>
+
+                <div class="question-container">
+                    <h2 id="question-text">Frage wird geladen...</h2>
+                    <div id="answers-container" class="answers-container">
+                        <!-- Antworten werden dynamisch eingefügt -->
+                    </div>
+                    <button id="next-btn" class="btn btn-primary" disabled>Nächste Frage</button>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="screen">
+                <div class="result-container">
+                    <h2>Quiz beendet!</h2>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="final-score">0</span>
+                            <small>/ <span id="total-score">10</span></small>
+                        </div>
+                    </div>
+                    <div id="score-message" class="score-message"></div>
+                    <div class="result-details">
+                        <p>Richtige Antworten: <span id="correct-count">0</span></p>
+                        <p>Falsche Antworten: <span id="wrong-count">0</span></p>
+                        <p>Benötigte Zeit: <span id="total-time">0:00</span></p>
+                    </div>
+                    <div class="result-actions">
+                        <button id="restart-btn" class="btn btn-primary">Nochmal spielen</button>
+                        <button id="review-btn" class="btn btn-secondary">Antworten überprüfen</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Screen -->
+            <div id="review-screen" class="screen">
+                <h2>Antworten Übersicht</h2>
+                <div id="review-container">
+                    <!-- Review wird dynamisch eingefügt -->
+                </div>
+                <button id="back-to-result-btn" class="btn btn-secondary">Zurück zu Ergebnissen</button>
+                <button id="new-quiz-btn" class="btn btn-primary">Neues Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
